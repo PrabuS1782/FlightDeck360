@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWing - Flight Ticket Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #0dcaf0;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1548&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 40px;
+        }
+        
+        .flight-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .flight-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+        
+        .status-approved {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .status-rejected {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .search-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .dashboard-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        
+        .auth-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-plane me-2"></i>SkyWing
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Flights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">My Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Book Your Flight With Ease</h1>
+            <p class="lead mb-4">Experience seamless flight booking and management with our advanced system</p>
+            <a href="#" class="btn btn-primary btn-lg me-2">Book Now</a>
+            <a href="#" class="btn btn-outline-light btn-lg">Explore Flights</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search Form -->
+        <div class="search-form">
+            <h4 class="mb-4">Find Your Perfect Flight</h4>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">From</label>
+                        <select class="form-select">
+                            <option selected>Select departure</option>
+                            <option>New York (JFK)</option>
+                            <option>London (LHR)</option>
+                            <option>Tokyo (NRT)</option>
+                            <option>Paris (CDG)</option>
+                            <option>Dubai (DXB)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">To</label>
+                        <select class="form-select">
+                            <option selected>Select destination</option>
+                            <option>New York (JFK)</option>
+                            <option>London (LHR)</option>
+                            <option>Tokyo (NRT)</option>
+                            <option>Paris (CDG)</option>
+                            <option>Dubai (DXB)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Departure Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">Travelers</label>
+                        <select class="form-select">
+                            <option>1 Adult</option>
+                            <option>2 Adults</option>
+                            <option>3 Adults</option>
+                            <option>4 Adults</option>
+                            <option>5+ Adults</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary px-4">Search Flights</button>
+            </div>
+        </div>
+
+        <!-- Available Flights -->
+        <h3 class="mb-4">Available Flights</h3>
+        <div class="row">
+            <!-- Flight Card 1 -->
+            <div class="col-md-6">
+                <div class="flight-card card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">New York to London</h5>
+                            <span class="badge bg-success">Direct</span>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="fw-bold">JFK → LHR</div>
+                                <div>08:00 - 20:30</div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div class="h4 text-primary">$599</div>
+                                <div class="text-muted">Economy</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-info text-dark">Flight AA123</span>
+                                <span class="badge bg-light text-dark">Boeing 777</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flight Card 2 -->
+            <div class="col-md-6">
+                <div class="flight-card card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Tokyo to Paris</h5>
+                            <span class="badge bg-warning text-dark">1 Stop</span>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="fw-bold">NRT → CDG</div>
+                                <div>14:25 - 06:45+1</div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div class="h4 text-primary">$899</div>
+                                <div class="text-muted">Premium Economy</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-info text-dark">Flight AF292</span>
+                                <span class="badge bg-light text-dark">Airbus A350</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flight Card 3 -->
+            <div class="col-md-6">
+                <div class="flight-card card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Dubai to Singapore</h5>
+                            <span class="badge bg-success">Direct</span>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="fw-bold">DXB → SIN</div>
+                                <div>03:15 - 14:40</div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div class="h4 text-primary">$450</div>
+                                <div class="text-muted">Business</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-info text-dark">Flight EK354</span>
+                                <span class="badge bg-light text-dark">Boeing 787</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flight Card 4 -->
+            <div class="col-md-6">
+                <div class="flight-card card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Sydney to Los Angeles</h5>
+                            <span class="badge bg-success">Direct</span>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="fw-bold">SYD → LAX</div>
+                                <div>10:30 - 06:15</div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div class="h4 text-primary">$1,199</div>
+                                <div class="text-muted">First Class</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-info text-dark">Flight QF11</span>
+                                <span class="badge bg-light text-dark">Airbus A380</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="row mt-5 mb-5">
+            <div class="col-md-12 text-center mb-5">
+                <h2>Why Choose Our Flight Management System</h2>
+                <p class="text-muted">We provide the best experience for both passengers and administrators</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Secure Booking</h4>
+                <p class="text-muted">Your data and transactions are protected with industry-leading security measures.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h4>Real-time Updates</h4>
+                <p class="text-muted">Get instant notifications about flight status changes and booking approvals.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h4>24/7 Support</h4>
+                <p class="text-muted">Our customer service team is available around the clock to assist you.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>SkyWing</h5>
+                    <p>Your trusted partner for flight management and booking solutions.</p>
+                    <div class="d-flex">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light">Home</a></li>
+                        <li><a href="#" class="text-light">Flights</a></li>
+                        <li><a href="#" class="text-light">Bookings</a></li>
+                        <li><a href="#" class="text-light">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Sky Avenue, Airport City</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@skywing.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe for updates and offers</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">© 2023 SkyWing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Email address</label>
+                            <input type="email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create an Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email address</label>
+                            <input type="email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">User Type</label>
+                            <select class="form-select">
+                                <option selected>Passenger</option>
+                                <option>Admin</option>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Basic form validation and interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Flight card hover effect
+            const flightCards = document.querySelectorAll('.flight-card');
+            flightCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.15)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                });
+            });
+            
+            // Simple search form validation
+            const searchForm = document.querySelector('.search-form');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const from = this.querySelector('select:nth-child(1)').value;
+                    const to = this.querySelector('select:nth-child(2)').value;
+                    
+                    if (from === 'Select departure' || to === 'Select destination') {
+                        alert('Please select both departure and destination airports.');
+                    } else if (from === to) {
+                        alert('Departure and destination airports cannot be the same.');
+                    } else {
+                        alert('Searching for flights...');
+                        // In a real application, this would trigger an API call
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
